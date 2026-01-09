@@ -1,0 +1,229 @@
+:root {
+    --dice-size: 100px;
+    /* 기본 크기 */
+}
+
+.dice-main-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 20px 0 0;
+    /* 상단 여백 통일 */
+    box-sizing: border-box;
+    gap: 20px;
+}
+
+/* 3D 스테이지 */
+.dice-stage {
+    flex: 1;
+    width: 100%;
+    max-width: 1000px;
+    /* 사다리보다 훨씬 크게 성장 가능 */
+    max-height: 750px;
+    min-height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1200px;
+    cursor: grab;
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    background-image: radial-gradient(circle at center, #ffffff 0%, #f8fafc 100%);
+    position: relative;
+}
+
+@media (max-width: 400px) {
+    :root {
+        --dice-size: 80px;
+    }
+}
+
+.dice-stage:active {
+    cursor: grabbing;
+}
+
+/* 주사위 본체 */
+.polyhedron {
+    width: var(--dice-size);
+    height: var(--dice-size);
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.1s linear;
+}
+
+.polyhedron.rolling {
+    transition: transform 2.5s cubic-bezier(0.15, 0, 0.1, 1);
+}
+
+/* 면 스타일 (6면체 고정) */
+.face {
+    position: absolute;
+    width: var(--dice-size);
+    height: var(--dice-size);
+    background: white;
+    border: 1px solid #cbd5e1;
+    border-radius: calc(var(--dice-size) * 0.14);
+    display: grid;
+    grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+    padding: calc(var(--dice-size) * 0.12);
+    box-sizing: border-box;
+    box-shadow: inset 0 0 calc(var(--dice-size) * 0.2) rgba(0, 0, 0, 0.03);
+    backface-visibility: visible;
+}
+
+.dot {
+    width: 14px;
+    height: 14px;
+    background: #334155;
+    border-radius: 50%;
+    align-self: center;
+    justify-self: center;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.face-1 .dot {
+    background: #e74c3c;
+    width: 22px;
+    height: 22px;
+    grid-area: 2 / 2;
+}
+
+.face-2 .dot:nth-child(1) {
+    grid-area: 1 / 1;
+}
+
+.face-2 .dot:nth-child(2) {
+    grid-area: 3 / 3;
+}
+
+.face-3 .dot:nth-child(1) {
+    grid-area: 1 / 1;
+}
+
+.face-3 .dot:nth-child(2) {
+    grid-area: 2 / 2;
+}
+
+.face-3 .dot:nth-child(3) {
+    grid-area: 3 / 3;
+}
+
+.face-4 .dot:nth-child(1) {
+    grid-area: 1 / 1;
+}
+
+.face-4 .dot:nth-child(2) {
+    grid-area: 1 / 3;
+}
+
+.face-4 .dot:nth-child(3) {
+    grid-area: 3 / 1;
+}
+
+.face-4 .dot:nth-child(4) {
+    grid-area: 3 / 3;
+}
+
+.face-5 .dot:nth-child(1) {
+    grid-area: 1 / 1;
+}
+
+.face-5 .dot:nth-child(2) {
+    grid-area: 1 / 3;
+}
+
+.face-5 .dot:nth-child(3) {
+    grid-area: 2 / 2;
+}
+
+.face-5 .dot:nth-child(4) {
+    grid-area: 3 / 1;
+}
+
+.face-5 .dot:nth-child(5) {
+    grid-area: 3 / 3;
+}
+
+.face-6 .dot:nth-child(1) {
+    grid-area: 1 / 1;
+}
+
+.face-6 .dot:nth-child(2) {
+    grid-area: 1 / 3;
+}
+
+.face-6 .dot:nth-child(3) {
+    grid-area: 2 / 1;
+}
+
+.face-6 .dot:nth-child(4) {
+    grid-area: 2 / 3;
+}
+
+.face-6 .dot:nth-child(5) {
+    grid-area: 3 / 1;
+}
+
+.face-6 .dot:nth-child(6) {
+    grid-area: 3 / 3;
+}
+
+/* 6면체 배치 */
+.face-1 {
+    transform: rotateY(0deg) translateZ(calc(var(--dice-size) / 2));
+}
+
+.face-2 {
+    transform: rotateY(180deg) translateZ(calc(var(--dice-size) / 2));
+}
+
+.face-3 {
+    transform: rotateY(90deg) translateZ(calc(var(--dice-size) / 2));
+}
+
+.face-4 {
+    transform: rotateY(-90deg) translateZ(calc(var(--dice-size) / 2));
+}
+
+.face-5 {
+    transform: rotateX(90deg) translateZ(calc(var(--dice-size) / 2));
+}
+
+.face-6 {
+    transform: rotateX(-90deg) translateZ(calc(var(--dice-size) / 2));
+}
+
+/* 결과창 */
+.dice-result-toast {
+    position: absolute;
+    bottom: 25px;
+    background: rgba(45, 55, 72, 0.9);
+    color: white;
+    padding: 10px 25px;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    transform: translateY(10px) translateX(-50%);
+    left: 50%;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.dice-result-toast.show {
+    opacity: 1;
+    transform: translateY(0) translateX(-50%);
+}
+
+.dice-footer {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding: 10px 0;
+}

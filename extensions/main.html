@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Addons</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/feature1.css">
+  <link rel="stylesheet" href="css/feature2.css">
+  <link rel="stylesheet" href="css/feature3.css">
+  <link rel="stylesheet" href="css/feature4.css">
+</head>
+
+<body>
+  <div class="container">
+    <header id="main-header">
+      <button id="hamburger-btn" class="hamburger-btn">☰</button>
+      <!-- 설정 버튼은 JS에서 여기로 이동시킬 예정입니다 -->
+    </header>
+
+    <div id="drawer-overlay" class="drawer-overlay"></div>
+    <div id="side-drawer" class="side-drawer">
+      <div class="drawer-header">메뉴</div>
+      <ul class="drawer-menu">
+        <li id="menu-item-1" class="drawer-item active">Menu 1</li>
+        <li id="menu-item-2" class="drawer-item">Menu 2</li>
+      </ul>
+    </div>
+
+    <nav class="menu">
+      <button id="btnMemo" class="menu-btn active">메모</button>
+      <button id="btnWheel" class="menu-btn">돌림판</button>
+      <button id="btnLadder" class="menu-btn">사다리</button>
+      <button id="btnDice" class="menu-btn">주사위</button>
+    </nav>
+
+    <main id="content" class="content"></main>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+
+</html>
