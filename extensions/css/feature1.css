@@ -1,5 +1,5 @@
-/* feature1.css */
-/* -------------------- 메모 -------------------- */
+/* -------------------- 메모 기능 공통 레이아웃 -------------------- */
+/* 메모 기능 내에서 사용되는 헤더와 상단 레이아웃을 정의합니다. */
 .memo-header {
   display: flex;
   justify-content: space-between;
@@ -8,7 +8,8 @@
   height: 40px;
 }
 
-/* -------------------- 메모 목록 -------------------- */
+/* -------------------- 메모 목록 화면 -------------------- */
+/* 저장된 메모 목록을 나열하고 개별 아이템의 스타일을 정의합니다. */
 .memo-list {
   list-style: none;
   padding: 0;
@@ -54,15 +55,14 @@
   font-style: italic;
 }
 
-/* -------------------- 메모 상세 -------------------- */
-/* 메모 상세 전체를 감싸는 컨테이너 */
+/* -------------------- 메모 상세 보기 화면 -------------------- */
+/* 개별 메모를 클릭했을 때 나타나는 상세 내용 및 푸터 영역입니다. */
 .memo-detail-wrapper {
   display: flex;
   flex-direction: column;
   height: 100%;
 }
 
-/* 본문 영역 */
 .memo-detail-content {
   flex: 1;
   overflow-y: auto;
@@ -70,14 +70,12 @@
   padding-bottom: 5%;
 }
 
-/* 상단 디바이더 */
 .memo-detail-content h3 {
   margin-bottom: 8px;
   border-bottom: 1px solid silver;
   padding-bottom: 8px;
 }
 
-/* 하단 디바이더 */
 .memo-footer-fixed {
   padding: 1%;
   border-top: 1px solid silver;
@@ -101,7 +99,8 @@
 }
 
 
-/* -------------------- 메모 작성 -------------------- */
+/* -------------------- 메모 작성 및 수정 화면 -------------------- */
+/* 새 메모를 작성하거나 기존 메모를 편집하는 폼 영역입니다. */
 .memo-form {
   display: flex;
   flex-direction: column;

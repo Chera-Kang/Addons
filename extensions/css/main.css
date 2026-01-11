@@ -1,4 +1,5 @@
-/* ------------------------ 기본 설정 ------------------------ */
+/* -------------------- 기본 레이아웃 설정 -------------------- */
+/* 전체 요소에 대한 기본 스타일과 폰트를 설정합니다. */
 * {
   box-sizing: border-box;
 }
@@ -23,10 +24,10 @@ body {
   display: none;
 }
 
-/* ------------------------ 컨테이너 ------------------------ */
+/* -------------------- 메인 컨테이너 -------------------- */
+/* 앱의 전체적인 틀과 헤더 영역을 정의합니다. */
 .container {
   padding: 0;
-  /* 헤더 여백 조정을 위해 초기화 */
   height: 100vh;
   display: flex;
   flex-direction: column;
@@ -50,12 +51,12 @@ header {
   padding: 5px;
 }
 
-/* 사이드 드로어 */
+/* -------------------- 사이드 드로어 메뉴 -------------------- */
+/* 왼쪽에서 나타나는 햄버거 메뉴와 오버레이 스타일입니다. */
 .side-drawer {
   position: fixed;
   top: 0;
   left: -250px;
-  /* 초기에는 숨김 */
   width: 250px;
   height: 100%;
   background: #fff;
@@ -100,7 +101,6 @@ header {
   background: #f0f7ff;
 }
 
-/* 오버레이 */
 .drawer-overlay {
   position: fixed;
   top: 0;
@@ -116,41 +116,19 @@ header {
   display: block;
 }
 
+/* -------------------- 상단 탭 메뉴 바 -------------------- */
+/* 상단에 위치한 기능 전환 버튼들의 스타일입니다. */
 .menu {
   margin-bottom: 100px;
   display: flex;
   width: 100%;
-  /* 부모 컨테이너 너비 전체 사용 */
   padding: 0;
   margin: 0;
   border-bottom: 2px solid #e0e0e0;
-  /* 탭 바 전체의 하단 구분선 */
-}
-
-
-/* ------------------------ 내용 스크롤 영역 ------------------------ */
-#content {
-  flex: 1;
-  overflow-y: auto;
-  /* 세로 스크롤 동작 */
-  padding: 5px 15px 15px;
-  /* 상단 여백 살짝 늘리고 좌우 여백 15px로 확대 */
-  scrollbar-width: none;
-  /* Firefox 숨김 */
-  display: flex;
-  flex-direction: column;
-}
-
-.flex-center {
-  display: flex;
-  justify-content: center;
-  align-items: center;
 }
 
 .menu-btn {
   flex: 1;
-  /* 모든 버튼이 남은 공간을 균등하게 나눠 가집니다. (33.33% 자동 계산) */
-
   border: none;
   background-color: transparent;
   padding: 12px 0;
@@ -159,11 +137,7 @@ header {
   font-weight: normal;
   font-size: 14px;
   color: #555;
-
-  /* 탭 사이의 구분선 (선택 사항) */
   border-right: 1px solid #f0f0f0;
-
-  /* 부드러운 전환 효과 */
   transition: all 0.1s ease-in-out;
 }
 
@@ -174,13 +148,8 @@ header {
 .menu-btn.active {
   font-weight: bold;
   color: #007bff;
-  /* 활성 탭 색상 */
   border-bottom: 3px solid #007bff;
-  /* 활성 탭 아래 강조선 */
   background-color: #f9f9f9;
-  /* 활성 탭 배경색 */
-
-  /* 하단 구분선과 겹치지 않게 하기 위해 약간 위로 당김 */
   margin-bottom: -2px;
 }
 
@@ -188,9 +157,19 @@ header {
   background-color: #f5f5f5;
 }
 
+/* -------------------- 콘텐츠 영역 -------------------- */
+/* 실제 기능이 표시되는 중앙 스크롤 영역입니다. */
+#content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 5px 15px 15px;
+  scrollbar-width: none;
+  display: flex;
+  flex-direction: column;
+}
 
-/* ------------------------ 버튼 ------------------------ */
-/*작성/저장/목록으로*/
+/* -------------------- 공통 버튼 스타일 -------------------- */
+/* 앱 전체에서 사용되는 버튼들의 기본 및 강조 스타일입니다. */
 .btn-button {
   background: #f0f0f0;
   border: 1px solid #ccc;
@@ -198,11 +177,8 @@ header {
   padding: 6px 12px;
   font-size: 13px;
   cursor: pointer;
-
   font-weight: 500;
-  /* bold 정도 조절 (400=기본, 600=semi bold, 700=bold) */
   letter-spacing: 0.5px;
-  /* 자간 */
 }
 
 .btn-button:hover {
@@ -229,8 +205,8 @@ header {
   opacity: 0.7;
 }
 
-
-/* ------------------------ 입력창 공통 ------------------------ */
+/* -------------------- 입력창 공통 스타일 -------------------- */
+/* Input 및 Textarea 에 적용되는 스타일입니다. */
 .modern-input,
 .modern-textarea {
   width: 100%;
@@ -239,7 +215,6 @@ header {
   border-radius: 8px;
   font-size: 14px;
   font-family: inherit;
-  /* 폰트 상속 강제 */
   background-color: #ffffff;
   transition: border-color 0.2s, box-shadow 0.2s;
   outline: none;
@@ -252,17 +227,15 @@ header {
   box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
 }
 
-/* 플레이스홀더 스타일 완전 통일 */
 .modern-input::placeholder,
 .modern-textarea::placeholder {
   color: #adb5bd;
   font-family: inherit;
   font-size: 14px;
-  font-style: normal;
-  font-weight: normal;
 }
 
-/* 유효성 에러 스타일 */
+/* -------------------- 에러 및 애니메이션 -------------------- */
+/* 유효성 검사 실패 시의 시각적 효과입니다. */
 .input-error {
   border-color: #dc3545 !important;
   background-color: #fff8f8 !important;

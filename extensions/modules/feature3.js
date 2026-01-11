@@ -355,21 +355,25 @@ function showResults(winnerPath) {
     isPlaying = false;
     hasFinished = true; // 게임 완료 상태로 변경
 
-    // 다시 시작 버튼은 계속 비활성화 유지 (다시 설정을 유도)
+    // 다시 시작 버튼은 계속 비활성화 유지, 다시 설정 버튼은 토스트 종료 후 활성화
     const rollBtn = document.getElementById('roll-button');
     const resetBtn = document.getElementById('reset-ladder');
     if (rollBtn) {
         rollBtn.disabled = true;
     }
     if (resetBtn) {
-        resetBtn.disabled = false;
+        resetBtn.disabled = true; // 토스트 표시 동안 비활성화 유지
     }
 
     // 돌림판 디자인과 동일한 당첨 토스트 표시
-    showLadderToast(`<span class="winner-text">🎉 ${finalPlayerIdx + 1}번 당첨! 🎉</span>`);
+    showLadderToast(`<span class="winner-text">🎉 ${finalPlayerIdx + 1}번 당첨! 🎉</span>`, () => {
+        if (resetBtn) {
+            resetBtn.disabled = false; // 토스트 사라지면 활성화
+        }
+    });
 }
 
-function showLadderToast(message) {
+function showLadderToast(message, onComplete = null) {
     let toast = document.getElementById('roulette-toast'); // 기존 CSS 활용을 위해 ID 공유
     if (!toast) {
         toast = document.createElement('div');
@@ -383,5 +387,6 @@ function showLadderToast(message) {
 
     setTimeout(() => {
         toast.classList.remove('show');
+        if (onComplete) onComplete(); // 토스트가 사라지면 콜백 실행
     }, 2000);
 }

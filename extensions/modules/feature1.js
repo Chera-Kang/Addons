@@ -1,11 +1,10 @@
-// feature1.js
-
+/* -------------------- 모듈 상태 관리 -------------------- */
 // content DOM 요소를 저장할 변수 (이 모듈 내에서만 사용)
 let contentElement;
 
 /* -------------------- Feature 1 초기화 -------------------- */
 /**
- * feature1의 초기화 함수로, popup.js에서 호출되어 content DOM 요소를 전달받습니다.
+ * feature1의 초기화 함수로, popup.js(또는 main.js)에서 호출되어 content DOM 요소를 전달받습니다.
  * @param {HTMLElement} contentDiv - 콘텐츠를 표시할 div 요소입니다.
  */
 export function initMemoFeature(contentDiv) {
@@ -14,6 +13,8 @@ export function initMemoFeature(contentDiv) {
 }
 
 /* -------------------- 유틸리티 함수 -------------------- */
+// 날짜 포맷팅 및 입력값 유효성 검사 등 보조 기능을 수행합니다.
+
 function formatDate(timestamp) {
     const date = new Date(timestamp);
     return date.toLocaleString([], {
@@ -40,8 +41,8 @@ function validateBeforeSave(titleInput) {
 }
 
 
-/* -------------------- 메모 목록 -------------------- */
-// 메인 진입점, popup.js에서 호출됨
+/* -------------------- 메모 목록 보기 -------------------- */
+// 저장된 메모들의 목록을 화면에 렌더링합니다.
 export function showMemo() {
     if (!contentElement) {
         console.error("Content element not initialized for Memo feature.");
@@ -90,7 +91,8 @@ function loadMemos() {
     });
 }
 
-/* -------------------- 메모 상세 -------------------- */
+/* -------------------- 메모 상세 보기 -------------------- */
+// 선택한 메모의 전체 내용과 작성일/수정일을 보여줍니다.
 function showMemoDetail(memo) {
     if (contentElement) contentElement.scrollTop = 0;
 
@@ -126,8 +128,8 @@ function showMemoDetail(memo) {
 }
 
 
-/* -------------------- 메모 작성/수정 -------------------- */
-// memoToEdit: 수정할 메모 객체 (작성 시에는 null 또는 undefined)
+/* -------------------- 메모 작성 및 수정 -------------------- */
+// 새 메모를 작성하거나 기존 메모를 편집하는 폼을 제공하고 저장 로직을 처리합니다.
 function showMemoForm(memoToEdit = null) {
     const isEditing = !!memoToEdit;
     const saveButtonText = isEditing ? '수정 완료' : '저장하기';
@@ -150,17 +152,17 @@ function showMemoForm(memoToEdit = null) {
     const saveBtn = document.getElementById('btnSaveMemo');
     const backToList = document.getElementById('backToList');
 
-    // 2. 수정 모드인 경우 필드 채우기 (입력했던 내용이 입력되어져 있음)
+    // 수정 모드인 경우 기존 필드 채우기
     if (isEditing) {
         titleInput.value = memoToEdit.title;
         bodyInput.value = memoToEdit.body;
     }
 
-    // 유효성 검사 리스너 (기존 로직 유지)
+    // 유효성 검사 리스너
     titleInput.addEventListener('focus', () => titleInput.classList.remove('input-error'));
     titleInput.addEventListener('input', () => titleInput.classList.remove('input-error'));
 
-    // 3. 저장/수정 로직
+    // 저장/수정 실행 로직
     saveBtn.addEventListener('click', () => {
         const title = titleInput.value.trim();
         const body = bodyInput.value.trim();

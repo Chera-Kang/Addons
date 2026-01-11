@@ -1,17 +1,18 @@
+/* -------------------- 모듈 상태 관리 -------------------- */
 let contentElement;
 let menuButtons;
 
+/* -------------------- 설정 기능 초기화 -------------------- */
 export function initSettingsFeature(content, buttons) {
     contentElement = content;
     menuButtons = buttons;
 
     createSettingsMenu();
-
     addSettingsMenuStyles();
 }
 
-
-/* ------------------------ SETTINGS MENU ------------------------ */
+/* -------------------- 설정 메뉴 생성 -------------------- */
+// 우상단 설정 아이콘과 드롭다운 메뉴를 관리합니다.
 function createSettingsMenu() {
     // 설정 아이콘 
     const settingsBtn = document.createElement('button');
@@ -27,7 +28,7 @@ function createSettingsMenu() {
       <a href="#" id="about">About</a>
     `;
 
-    // 헤더에 요소 추가 (기존 body 직접 추가 방식에서 변경)
+    // 헤더에 요소 추가
     const header = document.getElementById('main-header');
     if (header) {
         header.appendChild(settingsBtn);
@@ -37,13 +38,13 @@ function createSettingsMenu() {
         document.body.appendChild(dropdownMenu);
     }
 
-    // 이벤트 리스너 등록
+    // 설정 클릭 시 드롭다운 토글
     settingsBtn.addEventListener('click', (event) => {
-        event.stopPropagation(); // 이벤트 버블링 방지
+        event.stopPropagation();
         dropdownMenu.classList.toggle('show');
     });
 
-    // 메뉴 외부 클릭 시 메뉴 닫기
+    // 메뉴 외부 클릭 시 닫기
     window.addEventListener('click', (event) => {
         if (!event.target.matches('#settings-btn')) {
             if (dropdownMenu.classList.contains('show')) {
@@ -52,14 +53,16 @@ function createSettingsMenu() {
         }
     });
 
+    // About 항목 클릭 시
     document.getElementById('about').addEventListener('click', (event) => {
         event.preventDefault();
-        dropdownMenu.classList.remove('show'); // 메뉴 닫기
-        showAboutInfo(); // 정보 표시 함수 호출
+        dropdownMenu.classList.remove('show');
+        showAboutInfo();
     });
 }
 
-
+/* -------------------- 설정 메뉴 스타일 정의 -------------------- */
+// 설정 메뉴 전용 CSS를 동적으로 등록합니다.
 function addSettingsMenuStyles() {
     const imageUrl = chrome.runtime.getURL('resources/settings.png');
 
@@ -70,10 +73,10 @@ function addSettingsMenuStyles() {
         }
         #settings-btn { 
             background: none; border: none; cursor: pointer; 
-            width: 34px; height: 34px; /* 패딩 포함 햄버거 버튼과 유사한 크기 */
+            width: 34px; height: 34px;
             display: flex; align-items: center; justify-content: center;
             background-image: url('${imageUrl}');
-            background-size: 24px; /* 아이콘 본체 크기 */
+            background-size: 24px;
             background-repeat: no-repeat;
             background-position: center;
             opacity: 0.8;
@@ -88,9 +91,9 @@ function addSettingsMenuStyles() {
             box-shadow: 0px 4px 12px rgba(0,0,0,0.1); 
             z-index: 1000; border-radius: 8px; border: 1px solid #eee;
         }
-            .settings-dropdown-content a { color: black; padding: 12px 16px; text-decoration: none; display: block; }
-            .settings-dropdown-content a:hover { background-color: #ddd; }
-            .show { display: block; }
+        .settings-dropdown-content a { color: black; padding: 12px 16px; text-decoration: none; display: block; }
+        .settings-dropdown-content a:hover { background-color: #ddd; }
+        .show { display: block; }
 
         .center-content {
             display: flex; flex-direction: column; justify-content: center;
@@ -100,10 +103,8 @@ function addSettingsMenuStyles() {
     document.head.appendChild(style);
 }
 
-
-/* ------------------------ SETTINGS FUNCTIONS ------------------------ */
-
-/* ------------------------ About Info ------------------------ */
+/* -------------------- 정보 표시 기능 (About) -------------------- */
+// 앱의 버전 정보와 제작자 정보를 화면에 표시합니다.
 function showAboutInfo() {
     menuButtons.forEach(b => b.classList.remove('active'));
     contentElement.classList.add('center-content');
