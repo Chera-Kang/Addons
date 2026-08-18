@@ -1,0 +1,10 @@
+{
+  "name": "addons-workspace",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "npm --prefix Web run dev",
+    "build": "npm --prefix Web run build",
+    "preview": "npm --prefix Web run preview"
+  }
+}

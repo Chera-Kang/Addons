@@ -26,6 +26,12 @@ function formatDate(timestamp) {
     });
 }
 
+/**
+ * 메모 저장 전 제목 입력 필드의 유효성을 검사합니다.
+ * 제목이 비어있으면 오류 스타일을 적용하고 false를 반환합니다.
+ * @param {HTMLInputElement} titleInput - 제목 입력 필드 DOM 요소입니다.
+ * @returns {boolean} - 제목이 유효하면 true, 그렇지 않으면 false를 반환합니다.
+ */
 function validateBeforeSave(titleInput) {
     const title = titleInput.value.trim();
 
@@ -43,10 +49,14 @@ function validateBeforeSave(titleInput) {
 
 /* -------------------- 메모 목록 보기 -------------------- */
 // 저장된 메모들의 목록을 화면에 렌더링합니다.
+/**
+ * 메모 목록을 로드하고 화면에 표시합니다.
+ * @returns {Function} - 탭 전환 시 호출될 클린업 함수
+ */
 export function showMemo() {
     if (!contentElement) {
         console.error("Content element not initialized for Memo feature.");
-        return;
+        return null;
     }
 
     contentElement.innerHTML = `
@@ -60,11 +70,21 @@ export function showMemo() {
     `;
 
     const newMemoBtn = document.getElementById('newMemoBtn');
-    newMemoBtn.addEventListener('click', () => showMemoForm());
+    if (newMemoBtn) {
+        newMemoBtn.addEventListener('click', () => showMemoForm());
+    }
 
     loadMemos();
+
+    // 현재는 특별한 정리 작업이 필요하지 않으나 확장성을 위해 빈 클린업 반환
+    return () => {
+        // 타이머나 외부 이벤트 리스너가 추가될 경우 여기에서 정리
+    };
 }
 
+/**
+ * 로컬 스토리지에서 모든 메모를 가져와 목록 UI를 갱신합니다.
+ */
 function loadMemos() {
     const memoList = contentElement.querySelector('#memoList');
     if (!memoList) return;
@@ -93,6 +113,10 @@ function loadMemos() {
 
 /* -------------------- 메모 상세 보기 -------------------- */
 // 선택한 메모의 전체 내용과 작성일/수정일을 보여줍니다.
+/**
+ * 특정 메모의 상세 내용을 화면에 표시합니다.
+ * @param {Object} memo - 표시할 메모 객체
+ */
 function showMemoDetail(memo) {
     if (contentElement) contentElement.scrollTop = 0;
 
@@ -119,17 +143,23 @@ function showMemoDetail(memo) {
         </div>
     `;
 
-    document.getElementById('backToList').addEventListener('click', showMemo);
+    const backBtn = document.getElementById('backToList');
+    if (backBtn) backBtn.addEventListener('click', showMemo);
 
     const bodyDisplay = document.getElementById('memoBodyDisplay');
     if (bodyDisplay) bodyDisplay.textContent = memo.body || '';
 
-    document.getElementById('btnEditMemo').addEventListener('click', () => showMemoForm(memo));
+    const editBtn = document.getElementById('btnEditMemo');
+    if (editBtn) editBtn.addEventListener('click', () => showMemoForm(memo));
 }
 
 
 /* -------------------- 메모 작성 및 수정 -------------------- */
 // 새 메모를 작성하거나 기존 메모를 편집하는 폼을 제공하고 저장 로직을 처리합니다.
+/**
+ * 메모 작성 및 수정을 위한 폼 화면을 표시합니다.
+ * @param {Object|null} memoToEdit - 수정할 메모 객체 (새 메모인 경우 null)
+ */
 function showMemoForm(memoToEdit = null) {
     const isEditing = !!memoToEdit;
     const saveButtonText = isEditing ? '수정 완료' : '저장하기';
@@ -150,7 +180,7 @@ function showMemoForm(memoToEdit = null) {
     const titleInput = document.getElementById('memoTitleInput');
     const bodyInput = document.getElementById('memoBodyInput');
     const saveBtn = document.getElementById('btnSaveMemo');
-    const backToList = document.getElementById('backToList');
+    const backBtn = document.getElementById('backToList');
 
     // 수정 모드인 경우 기존 필드 채우기
     if (isEditing) {
@@ -162,43 +192,46 @@ function showMemoForm(memoToEdit = null) {
     titleInput.addEventListener('focus', () => titleInput.classList.remove('input-error'));
     titleInput.addEventListener('input', () => titleInput.classList.remove('input-error'));
 
-    // 저장/수정 실행 로직
-    saveBtn.addEventListener('click', () => {
-        const title = titleInput.value.trim();
-        const body = bodyInput.value.trim();
+    if (saveBtn) {
+        saveBtn.addEventListener('click', () => {
+            const title = titleInput.value.trim();
+            const body = bodyInput.value.trim();
 
-        if (!validateBeforeSave(titleInput)) { return; }
+            if (!validateBeforeSave(titleInput)) { return; }
 
-        chrome.storage.local.get(['memos'], data => {
-            let memos = data.memos || [];
+            chrome.storage.local.get(['memos'], data => {
+                let memos = data.memos || [];
 
-            if (isEditing) {
-                // 수정 모드: created 시간을 키로 사용해 기존 메모를 찾아서 업데이트
-                const index = memos.findIndex(m => m.created === memoToEdit.created);
-                if (index !== -1) {
-                    memos[index].title = title;
-                    memos[index].body = body;
-                    memos[index].modified = Date.now(); // 수정 시간 기록
-                    memoToEdit = memos[index];
-                }
-            } else {
-                const newMemo = {
-                    title,
-                    body,
-                    created: Date.now()
-                };
-                memos.push(newMemo);
-            }
-
-            chrome.storage.local.set({ memos }, () => {
                 if (isEditing) {
-                    showMemoDetail(memoToEdit);
+                    // 수정 모드: created 시간을 키로 사용하여 해당 메모 업데이트
+                    const index = memos.findIndex(m => m.created === memoToEdit.created);
+                    if (index !== -1) {
+                        memos[index].title = title;
+                        memos[index].body = body;
+                        memos[index].modified = Date.now();
+                        memoToEdit = memos[index];
+                    }
                 } else {
-                    showMemo();
+                    // 새 메모 추가
+                    memos.push({
+                        title,
+                        body,
+                        created: Date.now()
+                    });
                 }
+
+                chrome.storage.local.set({ memos }, () => {
+                    if (isEditing) {
+                        showMemoDetail(memoToEdit);
+                    } else {
+                        showMemo();
+                    }
+                });
             });
         });
-    });
+    }
 
-    backToList.addEventListener('click', isEditing ? () => showMemoDetail(memoToEdit) : showMemo);
+    if (backBtn) {
+        backBtn.addEventListener('click', isEditing ? () => showMemoDetail(memoToEdit) : showMemo);
+    }
 }

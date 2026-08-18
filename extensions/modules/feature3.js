@@ -12,6 +12,10 @@ let horizontalLinesReady = false; // 가로선 노출 여부
 let hasFinished = false; // 게임 종료 여부
 let resizeObserver;
 
+/**
+ * 사다리 타기 기능을 초기화합니다.
+ * @param {HTMLElement} element - 콘텐츠를 표시할 부모 요소
+ */
 export function initLadderFeature(element) {
     if (element) contentElement = element;
 
@@ -25,8 +29,12 @@ export function initLadderFeature(element) {
     if (contentElement) resizeObserver.observe(contentElement);
 }
 
+/**
+ * 사다리 타기 메인 화면을 표시하고 클린업 함수를 반환합니다.
+ * @returns {Function} - 탭 전환 시 호출될 클린업 함수
+ */
 export function showLadder() {
-    if (!contentElement) return;
+    if (!contentElement) return null;
 
     contentElement.className = 'content';
 
@@ -35,6 +43,11 @@ export function showLadder() {
     } else {
         renderGame();
     }
+
+    return () => {
+        if (resizeObserver) resizeObserver.disconnect();
+        if (animationFrameId) cancelAnimationFrame(animationFrameId);
+    };
 }
 
 function renderSetup() {

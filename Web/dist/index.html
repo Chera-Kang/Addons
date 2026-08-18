@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Addons - 메모, 돌림판, 사다리, 주사위 멀티툴</title>
+  <meta name="description" content="메모, 가중치 돌림판, 동적 사다리 타기, 3D 주사위 등 다양한 유틸리티 도구를 제공하는 올인원 웹 애플리케이션" />
+
+  <!-- Google Fonts: Inter & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="/assets/32-CQRvoChH.png" />
+
+  <!-- Stylesheets -->
+  <script type="module" crossorigin src="/assets/main-BR4I5SAN.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-CctCH-aO.css">
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="main-header" id="main-header">
+      <div class="header-left">
+        <button id="hamburger-btn" class="hamburger-btn" aria-label="메뉴 열기" title="메뉴">☰</button>
+        <div class="brand-logo">
+          <span>✨ Addons</span>
+          <span class="brand-badge">Web</span>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <button id="settings-btn" class="settings-btn" aria-label="설정" title="설정">⚙️</button>
+        <div id="settings-dropdown" class="settings-dropdown-content">
+          <a href="#" id="about-menu-item" class="dropdown-item">ℹ️ About &amp; 백업</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Side Drawer & Overlay -->
+    <div id="drawer-overlay" class="drawer-overlay"></div>
+    <aside id="side-drawer" class="side-drawer" aria-label="사이드 메뉴">
+      <div class="drawer-header">
+        <span>메뉴 카테고리</span>
+      </div>
+      <ul class="drawer-menu">
+        <li id="menu-item-1" class="drawer-item active">📦 기본 툴 (메모/돌림판/사다리/주사위)</li>
+        <li id="menu-item-2" class="drawer-item">🚀 신규 확장 툴 (구현 예정)</li>
+      </ul>
+    </aside>
+
+    <!-- Top Feature Navigation Tabs -->
+    <nav class="main-nav" id="mainNav" aria-label="기능 탭 네비게이션">
+      <!-- FeatureRegistry에서 동적으로 버튼 렌더링 -->
+    </nav>
+
+    <!-- Main Content Area -->
+    <main id="content" class="content" role="main"></main>
+  </div>
+
+  <!-- Main App Script -->
+</body>
+
+</html>

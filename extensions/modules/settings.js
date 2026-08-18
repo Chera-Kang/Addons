@@ -3,16 +3,27 @@ let contentElement;
 let menuButtons;
 
 /* -------------------- 설정 기능 초기화 -------------------- */
+/**
+ * 설정 기능을 초기화하고 필요한 UI 요소를 생성합니다.
+ * @param {HTMLElement} content - 콘텐츠가 표시될 부모 요소
+ * @param {HTMLElement[]} buttons - 메뉴 버튼 배열 (About 섹션에서 사용)
+ */
 export function initSettingsFeature(content, buttons) {
     contentElement = content;
     menuButtons = buttons;
 
-    createSettingsMenu();
-    addSettingsMenuStyles();
+    // 이미 생성되어 있다면 중복 방지
+    if (!document.getElementById('settings-btn')) {
+        createSettingsMenu();
+        addSettingsMenuStyles();
+    }
 }
 
 /* -------------------- 설정 메뉴 생성 -------------------- */
 // 우상단 설정 아이콘과 드롭다운 메뉴를 관리합니다.
+/**
+ * 헤더에 설정 버튼과 드롭다운 메뉴를 생성합니다.
+ */
 function createSettingsMenu() {
     // 설정 아이콘 
     const settingsBtn = document.createElement('button');
@@ -44,21 +55,27 @@ function createSettingsMenu() {
         dropdownMenu.classList.toggle('show');
     });
 
-    // 메뉴 외부 클릭 시 닫기
-    window.addEventListener('click', (event) => {
-        if (!event.target.matches('#settings-btn')) {
-            if (dropdownMenu.classList.contains('show')) {
-                dropdownMenu.classList.remove('show');
+    // 전역 클릭 이벤트를 단 한 번만 등록하도록 관리
+    if (!window._hasSettingsClickInitialized) {
+        window.addEventListener('click', (event) => {
+            const dropdown = document.getElementById('settings-dropdown');
+            const btn = document.getElementById('settings-btn');
+            if (dropdown && btn && !event.target.closest('#settings-btn')) {
+                dropdown.classList.remove('show');
             }
-        }
-    });
+        });
+        window._hasSettingsClickInitialized = true;
+    }
 
     // About 항목 클릭 시
-    document.getElementById('about').addEventListener('click', (event) => {
-        event.preventDefault();
-        dropdownMenu.classList.remove('show');
-        showAboutInfo();
-    });
+    const aboutBtn = document.getElementById('about');
+    if (aboutBtn) {
+        aboutBtn.addEventListener('click', (event) => {
+            event.preventDefault();
+            dropdownMenu.classList.remove('show');
+            showAboutInfo();
+        });
+    }
 }
 
 /* -------------------- 설정 메뉴 스타일 정의 -------------------- */

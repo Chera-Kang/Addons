@@ -52,31 +52,45 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     /* -------------------- 각 기능 초기화 -------------------- */
-    // 앱 시작 시 각 모듈의 기본 상태를 설정합니다.
+    let currentCleanup = null;
+
+    // 1. 초기화 (데이터 및 상태 초기화 위주)
     initSettingsFeature(content, menuButtons);
     initMemoFeature(content);
-    initFeature2(content, false); // false를 전달하여 초기 렌더링 방지
+    initFeature2(content, false);
     initLadderFeature(content);
     initDiceFeature(content);
 
-    /* -------------------- 탭 메뉴 이벤트 리스너 -------------------- */
-    // 상단 탭 버튼 클릭 시 해당 기능을 화면에 표시합니다.
+    // 2. 이벤트 리스너
     btnMemo.addEventListener('click', () => activate(btnMemo, showMemo));
     btnWheel.addEventListener('click', () => activate(btnWheel, () => initFeature2(content, true)));
     btnLadder.addEventListener('click', () => activate(btnLadder, showLadder));
     btnDice.addEventListener('click', () => activate(btnDice, showDice));
 
-    /* -------------------- 초기 화면 설정 -------------------- */
-    // 첫 실행 시 메모 목록을 기본으로 보여줍니다.
+    // 3. 초기 화면 설정
     activate(btnMemo, showMemo);
 
-    /* -------------------- 유틸리티 함수 -------------------- */
-    // 메뉴 활성화 상태 변경 및 콘텐츠 렌더링을 보조합니다.
+    /**
+     * 특정 메뉴를 활성화하고 해당 기능을 렌더링합니다.
+     * @param {HTMLElement} btn - 클릭된 메뉴 버튼 요소
+     * @param {Function} renderFn - 해당 기능을 화면에 그리는 함수
+     */
     function activate(btn, renderFn) {
+        // 이전 기능 정리 (이벤트 리스너, 애니메이션 프레임 등 제거)
+        if (typeof currentCleanup === 'function') {
+            currentCleanup();
+            currentCleanup = null;
+        }
+
         menuButtons.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         content.classList.remove('center-content');
-        renderFn();
+        
+        // 새로운 기능 렌더링 및 클린업 함수 저장
+        const cleanup = renderFn();
+        if (typeof cleanup === 'function') {
+            currentCleanup = cleanup;
+        }
     }
 
     // 윈도우 크기 변경 감지 

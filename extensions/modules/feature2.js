@@ -10,6 +10,12 @@ let currentRotation = 0;
 let contentElement;
 let resizeObserver;
 
+/**
+ * 돌림판 기능을 초기화합니다.
+ * @param {HTMLElement} element - 콘텐츠를 표시할 부모 요소
+ * @param {boolean} shouldRender - 즉시 렌더링할지 여부
+ * @returns {Function} - 탭 전환 시 호출될 클린업 함수
+ */
 export function initFeature2(element, shouldRender = true) {
     if (element) contentElement = element;
 
@@ -34,6 +40,14 @@ export function initFeature2(element, shouldRender = true) {
 
     const leftArea = contentElement.querySelector('.roulette-left');
     if (leftArea) resizeObserver.observe(leftArea);
+
+    // 탭 전환 시 정리 작업
+    return () => {
+        if (resizeObserver) {
+            resizeObserver.disconnect();
+        }
+        // 회전 중일 경우 중단 로직은 현재 캔버스 애니메이션 기반이라 탭 전환 시 DOM 제거로 자연스럽게 정지됨
+    };
 }
 
 function setupCanvasSize() {

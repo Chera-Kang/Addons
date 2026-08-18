@@ -10,6 +10,10 @@ let isRolling = false;
 
 let diceResizeObserver;
 
+/**
+ * 주사위 기능의 초기 설정을 수행합니다.
+ * @param {HTMLElement} element - 콘텐츠를 표시할 부모 요소
+ */
 export function initDiceFeature(element) {
     if (element) contentElement = element;
 
@@ -17,23 +21,22 @@ export function initDiceFeature(element) {
     diceResizeObserver = new ResizeObserver(() => {
         const stage = document.getElementById('dice-stage');
         if (stage) {
-            // 최대 제한을 250px로 더욱 상향하여 거대 화면에 대응
             const size = Math.min(stage.clientWidth, stage.clientHeight) * 0.45;
             const clampedSize = Math.max(70, Math.min(size, 250));
             document.documentElement.style.setProperty('--dice-size', `${clampedSize}px`);
         }
     });
 
-    // showDice가 호출된 후 stage가 렌더링되므로 관찰은 showDice 내부에서 수행하거나 
-    // 여기서 contentElement를 관찰하되 내부 요소 상태를 체크해야 함.
-    // 여기서는 간단히 init 시점에 contentElement를 관찰하도록 설정.
     if (contentElement) diceResizeObserver.observe(contentElement);
 }
 
+/**
+ * 주사위 메인 화면을 표시하고 이벤트 리스너 리얼 클린업 함수를 반환합니다.
+ * @returns {Function} - 탭 전환 시 호출될 클린업 함수
+ */
 export function showDice() {
-    if (!contentElement) return;
+    if (!contentElement) return null;
 
-    // UI 렌더링 (D6 단일 모드)
     contentElement.innerHTML = `
         <div class="dice-main-wrapper">
             <div class="dice-stage" id="dice-stage">
@@ -58,17 +61,21 @@ export function showDice() {
     const body = document.getElementById('dice-body');
     const rollBtn = document.getElementById('roll-dice-btn');
 
+    const updateRotation = () => {
+        if (body) body.style.transform = `rotateX(${rotationX}deg) rotateY(${rotationY}deg)`;
+    };
+
     updateRotation();
 
-    // 드래그 로직 (정방향)
-    stage.onmousedown = (e) => {
+    // 마우스 이벤트 핸들러 정의 (제거를 위해 필요)
+    const onMouseDown = (e) => {
         if (isRolling) return;
         isDragging = true;
         startX = e.clientX;
         startY = e.clientY;
     };
 
-    window.onmousemove = (e) => {
+    const onMouseMove = (e) => {
         if (!isDragging) return;
         const dx = e.clientX - startX;
         const dy = e.clientY - startY;
@@ -81,9 +88,13 @@ export function showDice() {
         updateRotation();
     };
 
-    window.onmouseup = () => isDragging = false;
+    const onMouseUp = () => isDragging = false;
 
-    // 굴리기 로직 (연속 회전 버그 수정)
+    // 리스너 등록
+    stage.addEventListener('mousedown', onMouseDown);
+    window.addEventListener('mousemove', onMouseMove);
+    window.addEventListener('mouseup', onMouseUp);
+
     rollBtn.onclick = () => {
         if (isRolling) return;
         isRolling = true;
@@ -93,24 +104,19 @@ export function showDice() {
         body.classList.add('rolling');
 
         const result = Math.floor(Math.random() * 6) + 1;
-
-        // 회전량 계산: 현재 위치에서 최소 6바퀴 이상 무조건 더 회전
         const extraSpinsX = 6 + Math.floor(Math.random() * 3);
         const extraSpinsY = 6 + Math.floor(Math.random() * 3);
 
         let targetX = 0, targetY = 0;
-
-        // 결과 숫자가 전면을 향하게 하는 각도
         switch (result) {
             case 1: targetX = 0; targetY = 0; break;
             case 2: targetX = 0; targetY = 180; break;
             case 3: targetX = 0; targetY = -90; break;
             case 4: targetX = 0; targetY = 90; break;
-            case 5: targetX = -90; targetY = 0; break; // 위쪽
-            case 6: targetX = 90; targetY = 0; break;  // 아래쪽
+            case 5: targetX = -90; targetY = 0; break; 
+            case 6: targetX = 90; targetY = 0; break;  
         }
 
-        // 현재의 누적 각도를 기반으로 목표 각도 설정 (연속 회전 시 끊김 방지)
         const currentBaseX = Math.round(rotationX / 360) * 360;
         const currentBaseY = Math.round(rotationY / 360) * 360;
 
@@ -120,17 +126,23 @@ export function showDice() {
         updateRotation();
 
         setTimeout(() => {
+            if (!body) return; // 탭 이동 시 body가 null일 수 있음
             body.classList.remove('rolling');
             showToast(`🎉 ${result} 당첨 🎉`, () => {
                 isRolling = false;
-                rollBtn.disabled = false;
+                if (rollBtn) rollBtn.disabled = false;
             });
         }, 2500);
     };
 
-    function updateRotation() {
-        body.style.transform = `rotateX(${rotationX}deg) rotateY(${rotationY}deg)`;
-    }
+    // 탭 전환 시 정리 작업 반환
+    return () => {
+        if (diceResizeObserver) diceResizeObserver.disconnect();
+        window.removeEventListener('mousemove', onMouseMove);
+        window.removeEventListener('mouseup', onMouseUp);
+        if (stage) stage.removeEventListener('mousedown', onMouseDown);
+        isDragging = false;
+    };
 }
 
 let toastTimer = null;

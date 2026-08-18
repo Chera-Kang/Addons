@@ -1,0 +1,141 @@
+/* ==========================================================================
+   Dice Module Stylesheet (3D Polyhedron)
+   ========================================================================== */
+
+:root {
+  --dice-size: 110px;
+}
+
+.dice-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.dice-main-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+/* 3D Stage */
+.dice-stage {
+  flex: 1;
+  width: 100%;
+  max-width: 600px;
+  min-height: 280px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1000px;
+  cursor: grab;
+  background: var(--bg-card-subtle);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+}
+
+.dice-stage:active {
+  cursor: grabbing;
+}
+
+.drag-hint {
+  position: absolute;
+  bottom: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-light);
+  background: rgba(255, 255, 255, 0.8);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  pointer-events: none;
+}
+
+/* Polyhedron Cube */
+.polyhedron {
+  width: var(--dice-size);
+  height: var(--dice-size);
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.1s linear;
+}
+
+.polyhedron.rolling {
+  transition: transform 2.3s cubic-bezier(0.12, 0.8, 0.15, 1);
+}
+
+/* Cube Faces */
+.face {
+  position: absolute;
+  width: var(--dice-size);
+  height: var(--dice-size);
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: calc(var(--dice-size) * 0.16);
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  padding: calc(var(--dice-size) * 0.12);
+  box-sizing: border-box;
+  box-shadow: inset 0 0 calc(var(--dice-size) * 0.2) rgba(0, 0, 0, 0.04);
+  backface-visibility: visible;
+}
+
+.dot {
+  width: calc(var(--dice-size) * 0.18);
+  height: calc(var(--dice-size) * 0.18);
+  background: #1e293b;
+  border-radius: 50%;
+  align-self: center;
+  justify-self: center;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.face-1 .dot {
+  background: #ef4444;
+  width: calc(var(--dice-size) * 0.28);
+  height: calc(var(--dice-size) * 0.28);
+  grid-area: 2 / 2;
+}
+
+.face-2 .dot:nth-child(1) { grid-area: 1 / 1; }
+.face-2 .dot:nth-child(2) { grid-area: 3 / 3; }
+
+.face-3 .dot:nth-child(1) { grid-area: 1 / 1; }
+.face-3 .dot:nth-child(2) { grid-area: 2 / 2; }
+.face-3 .dot:nth-child(3) { grid-area: 3 / 3; }
+
+.face-4 .dot:nth-child(1) { grid-area: 1 / 1; }
+.face-4 .dot:nth-child(2) { grid-area: 1 / 3; }
+.face-4 .dot:nth-child(3) { grid-area: 3 / 1; }
+.face-4 .dot:nth-child(4) { grid-area: 3 / 3; }
+
+.face-5 .dot:nth-child(1) { grid-area: 1 / 1; }
+.face-5 .dot:nth-child(2) { grid-area: 1 / 3; }
+.face-5 .dot:nth-child(3) { grid-area: 2 / 2; }
+.face-5 .dot:nth-child(4) { grid-area: 3 / 1; }
+.face-5 .dot:nth-child(5) { grid-area: 3 / 3; }
+
+.face-6 .dot:nth-child(1) { grid-area: 1 / 1; }
+.face-6 .dot:nth-child(2) { grid-area: 1 / 3; }
+.face-6 .dot:nth-child(3) { grid-area: 2 / 1; }
+.face-6 .dot:nth-child(4) { grid-area: 2 / 3; }
+.face-6 .dot:nth-child(5) { grid-area: 3 / 1; }
+.face-6 .dot:nth-child(6) { grid-area: 3 / 3; }
+
+/* 3D Transform Positions */
+.face-1 { transform: rotateY(0deg) translateZ(calc(var(--dice-size) / 2)); }
+.face-2 { transform: rotateY(180deg) translateZ(calc(var(--dice-size) / 2)); }
+.face-3 { transform: rotateY(90deg) translateZ(calc(var(--dice-size) / 2)); }
+.face-4 { transform: rotateY(-90deg) translateZ(calc(var(--dice-size) / 2)); }
+.face-5 { transform: rotateX(90deg) translateZ(calc(var(--dice-size) / 2)); }
+.face-6 { transform: rotateX(-90deg) translateZ(calc(var(--dice-size) / 2)); }
+
+.dice-footer {
+  display: flex;
+  justify-content: center;
+}

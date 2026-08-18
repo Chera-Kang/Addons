@@ -1,0 +1,195 @@
+/* ==========================================================================
+   Ladder Module Stylesheet
+   ========================================================================== */
+
+.ladder-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.ladder-main-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* Setup View */
+.ladder-setup-box {
+  width: 90%;
+  max-width: 360px;
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 36px 24px;
+  box-shadow: var(--shadow-md);
+  text-align: center;
+}
+
+.setup-icon {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.setup-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.setup-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.player-picker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.picker-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-color);
+  background: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-main);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.picker-btn:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.player-count {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--primary);
+  min-width: 50px;
+  text-align: center;
+}
+
+.btn-start-game {
+  width: 100%;
+  padding: 10px;
+  border-radius: var(--radius-md);
+}
+
+/* Game View */
+.ladder-game-container {
+  width: 100%;
+  max-width: 600px;
+  flex: 1;
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  padding: 12px;
+  position: relative;
+}
+
+.ladder-top-labels,
+.ladder-bottom-labels {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  height: 36px;
+  position: relative;
+  z-index: 2;
+}
+
+.top-result-item {
+  min-width: 34px;
+  height: 32px;
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-muted);
+  box-shadow: var(--shadow-sm);
+}
+
+.top-result-item.show.winner {
+  background: #f0fdf4;
+  border-color: var(--success);
+}
+
+.bottom-label-item {
+  width: 30px;
+  height: 30px;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--text-main);
+  transition: var(--transition);
+}
+
+.bottom-label-item.winner-person {
+  background: var(--success) !important;
+  color: #ffffff !important;
+  border-color: var(--success) !important;
+  transform: scale(1.15);
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25);
+}
+
+.ladder-canvas-container {
+  flex: 1;
+  position: relative;
+  margin: -10px 0;
+  z-index: 1;
+}
+
+#ladder-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.ladder-countdown {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 64px;
+  font-weight: 900;
+  color: var(--primary);
+  z-index: 10;
+  pointer-events: none;
+  text-shadow: 0 4px 16px rgba(59, 130, 246, 0.3);
+}
+
+.ladder-footer {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-game-action {
+  padding: 8px 24px;
+  border-radius: var(--radius-full);
+}
